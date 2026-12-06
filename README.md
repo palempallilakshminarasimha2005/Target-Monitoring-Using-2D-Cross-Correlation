@@ -128,7 +128,7 @@ Target-Monitoring-Using-2D-Cross-Correlation/
 
 The design was simulated using ModelSim.
 
-The simulation successfully demonstrates:
+The simulation demonstrates:
 - Sliding-window image scanning.
 - Pixel-wise multiplication and accumulation.
 - Correlation value generation.
@@ -140,12 +140,12 @@ The simulation successfully demonstrates:
 | Parameter | Result |
 |---|---:|
 | Maximum Correlation | 5952 |
-| Target Position (Linear Index) | 42 |
+| Target Position (Linear Index) | 43 |
 | Target Row | 5 |
-| Target Column | 2 |
+| Target Column | 3 |
 | Total Valid Positions | 36 |
 
-The maximum correlation value of 5952 was obtained at linear scanning index 42.
+The simulation reported a maximum correlation value of **5952** at scanning index **43**.
 
 ### ModelSim Waveform
 
@@ -153,7 +153,7 @@ The waveform demonstrates the clock signal, image-window inputs, correlation out
 
 ### ModelSim Transcript
 
-The transcript displays the correlation values calculated at different scanning positions and the final detected target position.
+The transcript displays correlation values calculated at different scanning positions and the final detected target position.
 
 ## 🚀 Applications
 
