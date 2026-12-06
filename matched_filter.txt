@@ -1,0 +1,14 @@
+
+module matched_filter(
+input  [7:0] w0,w1,w2,w3,w4,w5,w6,w7,w8,
+input  [7:0] t0,t1,t2,t3,t4,t5,t6,t7,t8,
+output reg [31:0] corr
+);
+
+always @(*) begin
+    corr = (w0*t0) + (w1*t1) + (w2*t2) +
+           (w3*t3) + (w4*t4) + (w5*t5) +
+           (w6*t6) + (w7*t7) + (w8*t8);
+end
+
+endmodule

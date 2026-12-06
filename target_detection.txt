@@ -1,0 +1,89 @@
+module target_detection(input clk);
+
+reg [7:0] image [0:63];
+reg [7:0] template [0:8];
+
+reg [7:0] w0,w1,w2,w3,w4,w5,w6,w7,w8;
+
+reg [5:0] index;
+reg [31:0] max_val;
+reg [5:0] max_pos;
+
+wire [31:0] corr;
+
+integer r,c;
+
+// Instantiate filter
+matched_filter MF(
+w0,w1,w2,w3,w4,w5,w6,w7,w8,
+template[0],template[1],template[2],
+template[3],template[4],template[5],
+template[6],template[7],template[8],
+corr
+);
+
+// Initialize values
+initial begin
+
+// IMAGE (8x8)
+image[0]=10; image[1]=12; image[2]=15; image[3]=20; image[4]=18; image[5]=14; image[6]=11; image[7]=10;
+
+image[8]=11; image[9]=14; image[10]=16; image[11]=21; image[12]=20; image[13]=18; image[14]=12; image[15]=11;
+
+image[16]=13; image[17]=17; image[18]=18; image[19]=25; image[20]=23; image[21]=19; image[22]=15; image[23]=12;
+
+image[24]=14; image[25]=19; image[26]=22; image[27]=30; image[28]=26; image[29]=20; image[30]=16; image[31]=13;
+
+image[32]=15; image[33]=20; image[34]=24; image[35]=28; image[36]=27; image[37]=22; image[38]=18; image[39]=14;
+
+image[40]=16; image[41]=22; image[42]=25; image[43]=29; image[44]=28; image[45]=23; image[46]=19; image[47]=15;
+
+image[48]=17; image[49]=24; image[50]=27; image[51]=31; image[52]=29; image[53]=25; image[54]=21; image[55]=16;
+
+image[56]=18; image[57]=26; image[58]=29; image[59]=33; image[60]=31; image[61]=27; image[62]=23; image[63]=18;
+
+// TEMPLATE (3x3)
+template[0]=17; template[1]=18; template[2]=25;
+template[3]=19; template[4]=22; template[5]=30;
+template[6]=20; template[7]=24; template[8]=28;
+
+index = 0;
+max_val = 0;
+max_pos = 0;
+
+end
+
+// Main logic
+always @(posedge clk) begin
+
+r = index / 8;
+c = index % 8;
+
+if(r <= 5 && c <= 5) begin
+
+    w0 = image[r*8 + c];
+    w1 = image[r*8 + c+1];
+    w2 = image[r*8 + c+2];
+
+    w3 = image[(r+1)*8 + c];
+    w4 = image[(r+1)*8 + c+1];
+    w5 = image[(r+1)*8 + c+2];
+
+    w6 = image[(r+2)*8 + c];
+    w7 = image[(r+2)*8 + c+1];
+    w8 = image[(r+2)*8 + c+2];
+
+    if(corr > max_val) begin
+        max_val <= corr;
+        max_pos <= index;
+    end
+
+    $display("Index=%d Corr=%d Max=%d", index, corr, max_val);
+
+end
+
+index <= index + 1;
+
+end
+
+endmodule
